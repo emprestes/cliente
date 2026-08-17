@@ -29,6 +29,31 @@
  <build>
   <plugins>
    <plugin>
+    <groupId>org.owasp</groupId>
+    <artifactId>dependency-check-maven</artifactId>
+    <version>${version.dependency-check-maven}</version>
+    <inherited>false</inherited>
+    <configuration>
+     <failBuildOnCVSS>7</failBuildOnCVSS>
+     <failOnError>false</failOnError>
+     <formats>
+      <format>HTML</format>
+      <format>JSON</format>
+     </formats>
+     <retireJsAnalyzerEnabled>false</retireJsAnalyzerEnabled>
+    </configuration>
+    <executions>
+     <execution>
+      <id>dependency-check</id>
+      <phase>verify</phase>
+      <goals>
+       <goal>aggregate</goal>
+      </goals>
+     </execution>
+    </executions>
+   </plugin>
+
+   <plugin>
     <groupId>org.apache.maven.plugins</groupId>
     <artifactId>maven-compiler-plugin</artifactId>
     <version>3.1</version>
@@ -131,12 +156,6 @@
    <artifactId>junit</artifactId>
    <version>${version.junit}</version>
   </dependency>
-  <dependency>
-   <groupId>junit-addons</groupId>
-   <artifactId>junit-addons</artifactId>
-   <version>${version.junit-addons}</version>
-  </dependency>
-
   <!-- SLF4J -->
   <dependency>
    <groupId>org.slf4j</groupId>
@@ -148,20 +167,14 @@
       <artifactId>slf4j-reload4j</artifactId>
    <version>${version.slf4j}</version>
   </dependency>
-  <dependency>
-   <groupId>log4j</groupId>
-   <artifactId>log4j</artifactId>
-   <version>${version.log4j}</version>
-  </dependency>
  </dependencies>
 
  <properties>
   <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+  <version.dependency-check-maven>13.0.0</version.dependency-check-maven>
   <version.jdk>1.8</version.jdk>
      <version.junit>4.13.2</version.junit>
-     <version.junit-addons>1.4</version.junit-addons>
      <version.slf4j>1.7.36</version.slf4j>
-     <version.log4j>1.2.13</version.log4j>
  </properties>
 </project>
